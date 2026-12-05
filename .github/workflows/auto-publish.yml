@@ -1,0 +1,15 @@
+name: Auto Publish CLauncher
+on:
+  schedule:
+    - cron: '27 23 6 12 *'
+  workflow_dispatch:
+
+jobs:
+  make-public:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set repository visibility to public
+        env:
+          GH_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+        run: |
+          gh api --method PATCH /repos/${{ github.repository }} -f private=false
